@@ -192,4 +192,71 @@ Provide user documentation to the revolutionary [Red ORM](https://github.com/FCO
 
 Allow adding of notes (such as code examples) with the documentation, as is done on the PHP documentation site, e.g. [PHP pcre documentation page](https://www.php.net/manual/en/pcre.pattern.php)
 
-## Other areas of interest
+# Other areas of interest
+
+## Perl/Raku Jobs Aggregator (via [GeekRuthie](https://metacpan.org/author/GEEKRUTH))
+
+Jobs.perl.org has been little-used in recent years; I suggest repurposing the
+domain for a jobs aggregator:
+
+### Overview
+
+Develop an automated jobs aggregator that collects and publishes employment
+opportunities involving Perl and Raku from a variety of sources.
+
+Although employers continue to seek Perl and Raku developers, relevant job
+listings are scattered across numerous job boards, company websites, and
+community channels. This makes opportunities difficult to discover and
+contributes to the perception that employment opportunities in these languages
+are scarce.
+
+### Proposed Project
+
+Create an open-source application that periodically collects relevant job
+listings from available sources, normalizes their content, eliminates
+duplicates, and presents them through a centralized, publicly accessible
+website.
+
+Potential features include:
+
+- Automated collection through APIs, RSS feeds, and other permitted data
+  sources.
+- Filtering by language, geographic location, remote availability, and
+  employment type.
+- Deduplication and automatic expiration of stale listings.
+- Direct submission of opportunities by employers and community members.
+- RSS/Atom feeds and a public API for redistribution through community
+  websites and newsletters.
+- Administrative tools for moderation and management of data sources.
+
+### Expected Deliverables
+
+- An open-source, deployable application, preferably implemented in Perl or
+  Raku.
+- A responsive, accessible public-facing website.
+- An extensible architecture for adding and maintaining job sources.
+- Automated tests and comprehensive deployment and maintenance documentation.
+- A sustainable operational model with minimal ongoing administrative burden.
+
+### Community Benefits
+
+A centralized jobs resource would improve the visibility of Perl and Raku
+employment opportunities, help connect employers with experienced developers,
+and provide tangible evidence of the continued commercial relevance of both
+languages.
+
+It could also serve as a valuable resource for newcomers evaluating whether to
+invest in learning Perl or Raku.
+
+### Considerations
+
+The project should respect the terms of service and intellectual property
+rights of its data sources, favoring authorized APIs and feeds over
+unrestricted scraping. Listings should link back to their original sources
+wherever possible.
+
+The initial grant could focus on a minimum viable product with a small number
+of reliable sources, leaving additional integrations and features for future
+community contributions.
+
+

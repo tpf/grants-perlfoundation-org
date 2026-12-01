@@ -12,7 +12,9 @@ I propose a small test library that binds a local PSGI application to an `HTTP::
 
 ## Starting point
 
-The same binary POST takes two observable paths in the prototype's tests. With only `Plack::Test` present, a client that constructs its own `HTTP::Tiny` tries to open a socket. A test guard intercepts it and the client returns status 599. With the scoped adapter in place, the PSGI app receives the request and returns 201. The body survives the round trip byte for byte, including a NUL, `0xFF` and CRLF. The adapter makes zero socket attempts. All 40 checks passed on Windows with Plack 1.0057 against each of HTTP::Tiny 0.092 and 0.096. The suite also exercises 303 redirects, repeated response headers, a data callback and restoration of a pre-existing client. [Prototype, tests and reproduction instructions](https://github.com/sqa2022/http-tiny-psgi-lab)
+CPAN.pm itself provides a working example. Its `CPAN::HTTP::Client` constructs its own `HTTP::Tiny`. I ran its unchanged `mirror` method twice against an in-process PSGI application. The first request received a 200 and wrote the binary response to a temporary file. The second sent `If-Modified-Since`, received a 304 and left the bytes intact. Neither request opened a socket.
+
+A separate control intercepts the connection that an ordinary HTTP::Tiny binary POST attempts with only `Plack::Test` present. It returns 599. With the scoped adapter the same call returns 201, preserving a NUL, `0xFF` and CRLF. All 47 checks passed on Windows with Plack 1.0057 against each of HTTP::Tiny 0.092 and 0.096. The suite also exercises 303 redirects, repeated response headers and restoration of a pre-existing client. [Prototype, tests and reproduction instructions](https://github.com/sqa2022/http-tiny-psgi-lab)
 
 The prototype uses a private client method to preserve HTTP::Tiny's own request path. During the grant I would review the trade-offs with maintainers, constrain which origins tests can intercept, and run the proposed compatibility matrix. The existing sample buffers bodies in memory. The release documentation would state which response patterns can be reproduced faithfully.
 
